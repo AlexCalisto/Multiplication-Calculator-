@@ -1,0 +1,120 @@
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0b181d, #203a43, #2a7797);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+}
+
+.Container {
+  margin: 30px;
+  width: 450px;
+  padding: 30px;
+  border-radius: 20px;
+  background: #1e1e1e;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+  text-align: center;
+}
+
+h1 {
+  color: #00aaff;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+}
+
+.elements {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.input {
+  width: 100%;
+  height: 60px;
+  padding: 15px;
+  border-radius: 12px;
+  border: 2px solid #008cff;
+  background: #2b2b2b;
+  color: #fff;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: 0.3s;
+}
+
+.input:focus {
+  border-color: #00ffaa;
+  box-shadow: 0 0 8px #00ffaa;
+  outline: none;
+}
+
+.output {
+  grid-row: 1/4;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: right;
+  padding: 10px;
+  border: 3px solid #008cff;
+  border-radius: 15px;
+  background: linear-gradient(0deg, #1d1d1d, #000000,#000000,#000000, #1b1b1b);
+  color: #0ff;
+  margin-bottom: 20p;
+  animation: pop 0.3s ease;
+  letter-spacing: 5px;
+}
+
+button {
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.button {
+  background: #008cff;
+  color: white;
+}
+
+.button:hover {
+  background: #0066cc;
+  transform: scale(1.05);
+}
+
+.button:active, .clear:active {
+  transform: scale(0.95);
+  background: #31baff;
+}
+
+.clear {
+  background: #ff081c;
+  color: white;
+}
+
+.clear:hover {
+  background: #cc0616;
+  transform: scale(1.05);
+}
+
+.clear:active:active, .clear:active {
+  transform: scale(0.95);
+  background: #ff4858;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .elements {
+    grid-template-columns: 1fr; /* Stack inputs on small screens */
+  }
+
+  .output {
+    font-size: 2rem;
+  }
+}
